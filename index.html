@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fake Art Competition</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg,#1d2671,#c33764);
+  color:white;
+  min-height:100vh;
+}
+
+/* HEADER */
+header{
+  background: rgba(0,0,0,0.4);
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+header h2{
+  color:#ffdf00;
+}
+
+.fake{
+  background:red;
+  padding:5px 10px;
+  border-radius:5px;
+  font-size:12px;
+}
+
+/* NAV */
+nav{
+  display:flex;
+  gap:15px;
+}
+
+nav button{
+  background:#ffdf00;
+  border:none;
+  padding:8px 14px;
+  border-radius:5px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+nav button:hover{
+  background:#ffc400;
+}
+
+/* SECTIONS */
+section{
+  display:none;
+  padding:20px;
+}
+
+section.active{
+  display:block;
+}
+
+/* HOME FORM */
+form{
+  max-width:500px;
+  margin:auto;
+  background:rgba(255,255,255,0.1);
+  padding:20px;
+  border-radius:10px;
+}
+
+form input, form textarea{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border:none;
+  border-radius:5px;
+}
+
+form button{
+  padding:10px 15px;
+  margin:10px 5px;
+  border:none;
+  border-radius:5px;
+  font-weight:bold;
+}
+
+.submit{
+  background:#00ff88;
+}
+
+.reset{
+  background:#ff6b6b;
+}
+
+/* SELECTED PAGE */
+#selected{
+  text-align:center;
+  font-size:22px;
+}
+
+.tick{
+  font-size:60px;
+  color:#00ff88;
+}
+
+/* SETTINGS */
+.card{
+  background:rgba(255,255,255,0.1);
+  padding:15px;
+  margin:10px 0;
+  border-radius:10px;
+}
+
+/* FEEDBACK */
+.feedback{
+  background:rgba(0,0,0,0.3);
+  padding:10px;
+  margin:8px 0;
+  border-radius:8px;
+}
+
+/* PRIZES */
+.prize{
+  background:rgba(255,215,0,0.2);
+  padding:10px;
+  margin:8px 0;
+  border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Art Competition</h2>
+  <div class="fake">FAKE • NOT REAL</div>
+  <nav>
+    <button onclick="show('home')">Home</button>
+    <button onclick="show('settings')">Settings</button>
+    <button onclick="show('feedback')">Feedback</button>
+    <button onclick="show('prizes')">Prizes</button>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <h2 style="text-align:center;">Competition Registration</h2><br>
+
+  <form onsubmit="submitForm(event)">
+    <input placeholder="Name" required>
+    <input placeholder="Age" required>
+    <input placeholder="Class" required>
+    <input placeholder="Phone Number" required>
+    <input placeholder="City" required>
+    <textarea placeholder="Address"></textarea>
+
+    <button class="submit" type="submit">Submit</button>
+    <button class="reset" type="reset">Reset</button>
+  </form>
+</section>
+
+<!-- SELECTED -->
+<section id="selected">
+  <div class="tick">✔</div>
+  <p>You are Selected!</p>
+  <p>Please wait...</p>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings">
+  <h2>Settings & Info</h2>
+
+  <div class="card">
+    <h3>About Competition</h3>
+    <p>This is a fake art competition created for learning purpose only.</p>
+  </div>
+
+  <div class="card">
+    <h3>About Creator</h3>
+    <p>I am Kavish, age 26. I want to organize an art competition.</p>
+  </div>
+
+  <div class="card">
+    <ul>
+      <li>✔ Brightness adjustment info</li>
+      <li>✔ Safe participation</li>
+      <li>✔ Online submission</li>
+      <li>✔ Fair judging (fake)</li>
+      <li>✔ Multiple categories</li>
+      <li>✔ Old competition records</li>
+      <li>✔ Prize transparency</li>
+      <li>✔ User support</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback">
+  <h2>User Feedback ⭐</h2>
+
+  <div class="feedback">⭐⭐⭐⭐⭐ – Good, I won the prize!</div>
+  <div class="feedback">⭐⭐⭐⭐ – Nice experience</div>
+  <div class="feedback">⭐⭐⭐⭐⭐ – Very good competition</div>
+  <div class="feedback">⭐⭐⭐ – Average but okay</div>
+  <div class="feedback">⭐⭐⭐⭐⭐ – Loved it</div>
+</section>
+
+<!-- PRIZES -->
+<section id="prizes">
+  <h2>Prize List</h2>
+
+  <div class="prize">🥇 1st Prize – ₹50,000</div>
+  <div class="prize">🥈 2nd Prize – ₹30,000</div>
+  <div class="prize">🥉 3rd Prize – ₹15,000</div>
+  <div class="prize">4th Prize – ₹5,000</div>
+  <div class="prize">5th Prize – ₹1,000</div>
+
+  <p style="margin-top:15px;">🎨 Art materials will be provided (brush, paint, canvas)</p>
+</section>
+
+<script>
+function show(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function submitForm(e){
+  e.preventDefault();
+  show("selected");
+  setTimeout(()=>{
+    show("home");
+  },3000);
+}
+</script>
+
+</body>
+    </html>
